@@ -1,0 +1,145 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SkinSense AI Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a 12-question skin assessment questionnaire with sequential display and navigation controls",
+      "acceptanceCriteria": [
+        "Questionnaire contains exactly 12 questions about skin characteristics",
+        "Questions are presented in a logical sequence",
+        "User can navigate forward and backward through questions",
+        "All answers are captured before proceeding to analysis"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/QuestionnairePage.tsx",
+          "operation": "create",
+          "description": "Create questionnaire page component that displays 12 questions sequentially covering skin type, concerns, sensitivity, lifestyle factors, and current skincare routine. Include navigation controls (Next/Back buttons) and progress indicator. Questions should cover: 1) skin type selection, 2) primary skin concerns (multiple choice), 3) sensitivity level, 4) age input, 5-8) lifestyle factors (sun exposure, stress, sleep, diet), 9-12) current skincare routine details. Use form state management to capture all responses before allowing submission. Use shadcn/ui Form, RadioGroup, Checkbox, and Input components for question UI."
+        },
+        {
+          "path": "frontend/src/components/QuestionnaireForm.tsx",
+          "operation": "create",
+          "description": "Create reusable questionnaire form component that manages question navigation state, validates responses, and handles form submission. Component should track current question index, store all answers in QuestionnaireResponse format matching backend interface (skinType, concerns array, age, lifestyleFactors array), and prevent navigation to next question until current is answered. On completion, call backend submitQuestionnaire method. Use React state hooks for navigation and form data management."
+        },
+        {
+          "path": "frontend/src/hooks/useQuestionnaire.ts",
+          "operation": "create",
+          "description": "Create custom hook for questionnaire data management using React Query. Include mutations for submitting questionnaire responses via backend submitQuestionnaire method, and query for retrieving existing responses via getQuestionnaire. Handle loading states, error states, and success callbacks. Type responses using QuestionnaireResponse interface from backend.d.ts."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire QuestionnairePage into the application router. Add route '/questionnaire' that renders QuestionnairePage component. Ensure route is protected and requires user authentication via authorization component before accessing questionnaire."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement image upload functionality for facial photos supporting JPEG and PNG formats",
+      "acceptanceCriteria": [
+        "User can select and upload a facial image file",
+        "Accepted formats include JPEG and PNG",
+        "Image preview is shown after upload",
+        "Clear file size and format validation messages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ImageUploadPage.tsx",
+          "operation": "create",
+          "description": "Create image upload page component with file input for facial photos. Use blob-storage component's ExternalBlob.fromBytes to handle file uploads with progress tracking via withUploadProgress method. Validate file type (JPEG, PNG only) and size before upload. Display image preview using ExternalBlob.getDirectURL after successful upload. Show upload progress percentage and validation error messages. Use shadcn/ui Card, Button, and Alert components for UI."
+        },
+        {
+          "path": "frontend/src/components/ImageUploader.tsx",
+          "operation": "create",
+          "description": "Create reusable image uploader component that handles file selection, validation (JPEG/PNG formats, reasonable file size limits), preview display, and upload to backend via uploadFacialImage method. Component should accept file input, convert to Uint8Array, create ExternalBlob instance, attach progress callback, and submit to backend. Display upload progress bar and success/error states. Use shadcn/ui Progress component for upload progress visualization."
+        },
+        {
+          "path": "frontend/src/hooks/useImageUpload.ts",
+          "operation": "create",
+          "description": "Create custom hook for image upload operations using React Query mutations. Handle uploadFacialImage backend calls with ExternalBlob instances. Include state management for upload progress, error handling for validation failures, and success callbacks. Query for retrieving uploaded images via getFacialImages backend method."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ImageUploadPage into application router. Add route '/upload' that renders ImageUploadPage component. Ensure route is protected and requires authentication. Add navigation flow from questionnaire completion to image upload page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Display personalized skincare routine recommendations with morning and night sections, product types, ingredients, and application order",
+      "acceptanceCriteria": [
+        "Recommendations are displayed in an easy-to-read format",
+        "Morning and night routines are clearly separated",
+        "Each step includes product type and key ingredients",
+        "Application order is visually clear"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RecommendationsPage.tsx",
+          "operation": "create",
+          "description": "Create recommendations page that displays personalized skincare routines retrieved from backend getUserData method. Show two distinct sections for morning and night routines. For each routine, display products array, ingredients array, and applicationOrder array from SkincareRoutine interface. Use numbered list or step indicators to show application order clearly. Include skin analysis summary from uploaded facial image. Use shadcn/ui Tabs component to switch between morning/night routines, Card components for each step, and Badge components for ingredients."
+        },
+        {
+          "path": "frontend/src/components/RoutineDisplay.tsx",
+          "operation": "create",
+          "description": "Create reusable routine display component that takes SkincareRoutine data (products, ingredients, applicationOrder arrays) and renders it in an organized, step-by-step format. Display each application step with associated product type and key ingredients. Use visual hierarchy to make order clear (numbered steps, icons, or progress indicators). Component should handle both morning and night routine data structures identically."
+        },
+        {
+          "path": "frontend/src/hooks/useRoutines.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching user skincare routines using React Query. Query backend getUserData method to retrieve UserData containing morningRoutine and nightRoutine SkincareRoutine objects. Handle loading states while analysis is processing, error states if data unavailable, and cache routine data for offline viewing. Include refetch capability when new analysis is completed."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire RecommendationsPage into application router. Add route '/recommendations' that renders RecommendationsPage component. Ensure route is protected and requires authentication. Add navigation flow from image upload completion to recommendations page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Design clean, modern UI using soft medical-tech aesthetics with calming colors, professional typography, and intuitive layouts",
+      "acceptanceCriteria": [
+        "UI uses a consistent color palette appropriate for health/wellness",
+        "Typography is clear and professional",
+        "Layout facilitates easy navigation through questionnaire, analysis, and recommendations",
+        "Overall aesthetic conveys trust and modernity"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with medical-tech themed color palette using calming blues, soft greens, and neutral whites/grays. Define CSS custom properties for primary colors (soft blue tones), secondary colors (calming greens), accent colors, and neutral grays. Set professional typography using clean sans-serif font families. Add smooth transitions and subtle shadows for modern feel. Reference generated hero background image at frontend/public/assets/generated/hero-bg.dim_1920x1080.png as CSS background for hero sections."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom medical-tech color palette matching health/wellness aesthetic. Add custom colors for primary (calming blues), secondary (soft greens), accent, and neutral tones. Configure typography with professional font families and scales. Add custom spacing, border radius, and shadow utilities for consistent modern design system. Ensure configuration supports the soft medical-tech aesthetic throughout the application."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component providing consistent page structure across all routes. Include header with navigation, main content area with max-width constraints for readability, and footer. Apply medical-tech themed styling with calming background colors and professional spacing. Include navigation links for authenticated users to access questionnaire, upload, and recommendations pages. Use shadcn/ui components for navigation elements. Integrate generated analysis icon at frontend/public/assets/generated/analysis-icon.dim_256x256.png in header or branding."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent UI structure and medical-tech aesthetic across entire application. Apply global theme configuration and ensure hero section with generated hero-bg.dim_1920x1080.png background is displayed on landing/home route."
+        },
+        {
+          "path": "frontend/src/pages/LandingPage.tsx",
+          "operation": "create",
+          "description": "Create landing page component for unauthenticated users explaining SkinSense AI prototype features. Include hero section with generated hero-bg.dim_1920x1080.png as background image, value proposition text, and prominent login call-to-action. Display generated analysis-icon.dim_256x256.png in feature highlights. Use medical-tech aesthetic with calming colors and professional typography. Include sections describing questionnaire, image analysis, and personalized recommendations. Use shadcn/ui Card and Button components styled with theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire LandingPage as default route '/' for unauthenticated users. Ensure authenticated users are redirected to questionnaire or recommendations based on their progress state."
+        }
+      ]
+    }
+  ]
+}

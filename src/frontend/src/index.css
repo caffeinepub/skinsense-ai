@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        
+        /* Medical-tech color palette - Soft blues and calming greens */
+        --background: 0.99 0.005 220;
+        --foreground: 0.20 0.015 220;
+        
+        --card: 1 0 0;
+        --card-foreground: 0.20 0.015 220;
+        
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.015 220;
+        
+        /* Primary: Calming medical blue */
+        --primary: 0.55 0.15 230;
+        --primary-foreground: 0.99 0.005 220;
+        
+        /* Secondary: Soft teal */
+        --secondary: 0.92 0.02 180;
+        --secondary-foreground: 0.25 0.02 180;
+        
+        --muted: 0.95 0.01 220;
+        --muted-foreground: 0.50 0.01 220;
+        
+        /* Accent: Gentle green */
+        --accent: 0.94 0.03 160;
+        --accent-foreground: 0.25 0.03 160;
+        
+        --destructive: 0.55 0.22 25;
+        --destructive-foreground: 0.99 0 0;
+        
+        --border: 0.90 0.01 220;
+        --input: 0.90 0.01 220;
+        --ring: 0.55 0.15 230;
+        
+        /* Chart colors - Medical palette */
+        --chart-1: 0.60 0.18 200;
+        --chart-2: 0.65 0.16 170;
+        --chart-3: 0.70 0.14 150;
+        --chart-4: 0.58 0.12 260;
+        --chart-5: 0.62 0.10 280;
+    }
+
+    .dark {
+        --background: 0.15 0.015 220;
+        --foreground: 0.95 0.01 220;
+        
+        --card: 0.18 0.015 220;
+        --card-foreground: 0.95 0.01 220;
+        
+        --popover: 0.18 0.015 220;
+        --popover-foreground: 0.95 0.01 220;
+        
+        /* Primary: Bright medical blue for dark mode */
+        --primary: 0.70 0.18 230;
+        --primary-foreground: 0.15 0.015 220;
+        
+        --secondary: 0.25 0.02 180;
+        --secondary-foreground: 0.92 0.02 180;
+        
+        --muted: 0.22 0.015 220;
+        --muted-foreground: 0.65 0.01 220;
+        
+        --accent: 0.28 0.03 160;
+        --accent-foreground: 0.94 0.03 160;
+        
+        --destructive: 0.60 0.24 25;
+        --destructive-foreground: 0.15 0.015 220;
+        
+        --border: 0.25 0.015 220;
+        --input: 0.25 0.015 220;
+        --ring: 0.70 0.18 230;
+        
+        --chart-1: 0.65 0.20 200;
+        --chart-2: 0.70 0.18 170;
+        --chart-3: 0.75 0.16 150;
+        --chart-4: 0.63 0.14 260;
+        --chart-5: 0.67 0.12 280;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer components {
+    /* Custom scrollbar for medical aesthetic */
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        @apply bg-muted/30;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        @apply bg-primary/30 rounded-full;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-primary/50;
+    }
+}

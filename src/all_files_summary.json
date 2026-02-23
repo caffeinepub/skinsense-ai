@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Main backend actor implementing skincare analysis system with user profiles, questionnaire responses, facial image uploads, and personalized morning/night skincare routines, using access control and blob storage mixins.",
+  "feature_evidence.json": "Feature evidence report documenting four implemented features: 12-question skin assessment questionnaire, image upload functionality, personalized routine recommendations display, and clean medical-tech UI design with high confidence levels.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of frontend files including routing setup, React Query hooks, layout components, profile setup, and four main pages (landing, questionnaire, upload, recommendations) with medical-tech styling.",
+  "frontend/index.css": "Tailwind CSS base styles with OKLCH color palette for medical-tech theme, defining CSS custom properties for light and dark modes with calming neutral colors.",
+  "frontend/index.html": "HTML entry point for SkinSense AI application with root div and module script reference to main.tsx.",
+  "frontend/src/App.tsx": "Main React application with TanStack Router configuration, route definitions for landing/questionnaire/upload/recommendations pages, authentication-based navigation, and profile setup modal integration.",
+  "frontend/src/components/Layout.tsx": "Application layout component with sticky header, logo, desktop/mobile navigation, authentication controls, and footer with caffeine.ai attribution.",
+  "frontend/src/components/ProfileSetup.tsx": "Modal form component prompting authenticated users to enter their name on first login, preventing access until profile is created.",
+  "frontend/src/hooks/useActor.ts": "Custom hook managing backend actor creation with Internet Identity authentication, automatic query invalidation on identity changes, and admin token initialization.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides React context and hooks for Internet Identity authentication, managing login state, identity persistence, and delegation validation with configurable AuthClient options.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for all backend operations including user profiles, questionnaires, facial image uploads, user data retrieval, and skincare routine management.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom medical-tech color palette (blues, teals, greens) for light and dark modes, plus custom scrollbar styling.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query client and wraps the app with InternetIdentityProvider and QueryClientProvider.",
+  "frontend/src/pages/ImageUploadPage.tsx": "Page component for uploading facial images with file validation, preview, progress tracking using ExternalBlob, and navigation guards requiring authentication and completed questionnaire.",
+  "frontend/src/pages/LandingPage.tsx": "Marketing landing page with hero section, three-step feature cards (questionnaire, photo upload, recommendations), and Internet Identity login integration.",
+  "frontend/src/pages/QuestionnairePage.tsx": "Multi-step questionnaire page with 12 questions about skin type, concerns, lifestyle factors, and preferences, supporting radio, checkbox, and number input types with progress tracking and pre-filling from existing data.",
+  "frontend/src/pages/RecommendationsPage.tsx": "React page component that displays personalized morning and night skincare routines with products, ingredients, and application order. Generates AI-powered recommendations based on user questionnaire responses (skin type, concerns, age) and allows users to save routines.",
+  "frontend/src/utils/urlParams.ts": "Utility functions for extracting and managing URL parameters from both regular query strings and hash-based routing. Includes sessionStorage persistence helpers for maintaining state like admin tokens across navigation.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration defining custom design tokens using OKLCH color space, extended theme with custom colors (primary, secondary, muted, etc.), border radius variables, Inter font family, custom shadows, and accordion animations.",
+  "project_state.json": "Project metadata tracking SkinSense AI features including 12-question skin questionnaire, AI facial image analysis, and personalized skincare recommendations. Lists existing implemented features and pending feature requests with requirement IDs."
+}

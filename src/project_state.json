@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "SkinSense AI - a skincare analysis prototype app with a 12-question skin questionnaire, AI-powered facial image analysis for skin condition detection, and personalized skincare routine recommendations",
+  "architectural_notes": [
+    "Prototype-level image analysis using multimodal vision (no medical-grade diagnostics required)",
+    "React web application with clean medical-tech UI in soft blue and green"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Clean medical-tech background with subtle gradient for hero section (hero-bg.dim_1920x1080.png)\n- Friendly skincare analysis icon showing a stylized face outline (analysis-icon.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-12-question-skin-assessment-questionnaire-covering-skin-type-concerns-sensitivity-lifestyle-factors-and-current-skincare-routine-display-questions-sequentially-with-clear-ui-controls-for-navigation",
+      "title": "Create a 12-question skin assessment questionnaire covering skin type, concerns, sensitivity, lifestyle factors, and current skincare routine. Display questions sequentially with clear UI controls for navigation.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-image-upload-functionality-allowing-users-to-upload-a-facial-photo-for-skin-analysis-support-common-image-formats-jpeg-png",
+      "title": "Implement image upload functionality allowing users to upload a facial photo for skin analysis. Support common image formats (JPEG, PNG).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-personalized-skincare-routine-recommendations-in-the-frontend-with-clear-sections-for-morning-and-night-routines-including-product-types-ingredients-and-step-by-step-application-guidance",
+      "title": "Display personalized skincare routine recommendations in the frontend with clear sections for morning and night routines, including product types, ingredients, and step-by-step application guidance.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-clean-modern-ui-using-soft-medical-tech-aesthetics-with-a-cohesive-visual-theme-use-calming-colors-clear-typography-and-intuitive-layouts-that-convey-professionalism-and-trustworthiness-for-a-skincare-analysis-prototype",
+      "title": "Design a clean, modern UI using soft medical-tech aesthetics with a cohesive visual theme. Use calming colors, clear typography, and intuitive layouts that convey professionalism and trustworthiness for a skincare analysis prototype.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "12-question skin assessment questionnaire",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Image upload and AI-powered facial analysis for skin conditions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Personalized skincare routine recommendations based on questionnaire and image analysis",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Store questionnaire responses in the backend, associating them with the authenticated user's principal ID for retrieval and analysis.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Store uploaded facial images in the backend associated with the user's principal ID. Enable retrieval of images for analysis and progress tracking.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Perform AI-powered facial image analysis to detect skin conditions including acne, pigmentation, pores, texture, and overall skin health. This is a prototype-level analysis, not medical-grade diagnosis.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Generate personalized morning and night skincare routines based on both questionnaire responses and image analysis results. Include product types, ingredient recommendations, and application order.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "SkinSense AI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

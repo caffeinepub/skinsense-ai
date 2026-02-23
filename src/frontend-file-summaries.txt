@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, properly named React components (RootLayout, IndexRoute) for route definitions to satisfy React Hooks rules, and route tree configuration for landing, questionnaire, upload, and recommendations pages.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including user profiles, questionnaire submission, facial image uploads, user data retrieval, and skincare routine management with proper cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Main layout component providing consistent header with navigation, mobile menu, authentication controls, and footer with caffeine.ai attribution across all pages.",
+  "frontend/src/components/ProfileSetup.tsx": "User profile setup modal component that prompts authenticated users to enter their name on first login, preventing flash by checking both loading and fetched states.",
+  "frontend/src/pages/LandingPage.tsx": "Landing page with hero section using generated background image, feature cards explaining the three-step process, and call-to-action sections for unauthenticated users.",
+  "frontend/src/pages/QuestionnairePage.tsx": "Interactive 12-question skin assessment form with sequential navigation, progress tracking, multiple question types (radio, checkbox, number), and pre-filling of existing responses.",
+  "frontend/src/pages/ImageUploadPage.tsx": "Photo upload page with file validation, preview display, upload progress tracking using ExternalBlob, and navigation flow based on completion status.",
+  "frontend/src/pages/RecommendationsPage.tsx": "Personalized skincare routine display with tabs for morning/night routines, AI-generated recommendations based on questionnaire and images, skin analysis summary, and routine regeneration capability with fixed Tailwind CSS class (shrink-0).",
+  "frontend/src/index.css": "Global styles with medical-tech themed OKLCH color palette featuring calming blues and soft greens, custom scrollbar styling, and design tokens for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with medical-tech color system, Inter font family, custom shadows for soft aesthetic, and extended design tokens matching the healthcare/wellness theme."
+}

@@ -1,0 +1,175 @@
+{
+  "kind": "build_request",
+  "title": "Build SkinSense AI prototype with questionnaire, image analysis, and skincare recommendations",
+  "projectName": "SkinSense AI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 12-question skin assessment questionnaire covering skin type, concerns, sensitivity, lifestyle factors, and current skincare routine. Display questions sequentially with clear UI controls for navigation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "1  yes, the questions goes first"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Questionnaire contains exactly 12 questions about skin characteristics",
+        "Questions are presented in a logical sequence",
+        "User can navigate forward and backward through questions",
+        "All answers are captured before proceeding to analysis"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Store questionnaire responses in the backend, associating them with the authenticated user's principal ID for retrieval and analysis.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "1  yes, the questions goes first"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Questionnaire responses are persisted in backend state",
+        "Each user's responses are stored separately by principal",
+        "Responses can be retrieved for generating recommendations"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement image upload functionality allowing users to upload a facial photo for skin analysis. Support common image formats (JPEG, PNG).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "2 image analysis focus"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can select and upload a facial image file",
+        "Accepted formats include JPEG and PNG",
+        "Image preview is shown after upload",
+        "Clear file size and format validation messages"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Store uploaded facial images in the backend associated with the user's principal ID. Enable retrieval of images for analysis and progress tracking.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "2 image analysis focus"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Images are stored as blobs in backend state",
+        "Each image is linked to the user's principal",
+        "Images can be retrieved by the frontend for display"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Perform AI-powered facial image analysis to detect skin conditions including acne, pigmentation, pores, texture, and overall skin health. This is a prototype-level analysis, not medical-grade diagnosis.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "2 image analysis focus",
+          "this is prototype, so it doesn't actually need medical grade diagnosis"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Image analysis identifies visible skin characteristics",
+        "Analysis results include acne presence, pigmentation, pore visibility, and texture assessment",
+        "Results are returned as structured data (not medical diagnosis)",
+        "Analysis completes within reasonable time for prototype use"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Generate personalized morning and night skincare routines based on both questionnaire responses and image analysis results. Include product types, ingredient recommendations, and application order.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "3 yes, show personalized skin care routines"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Routine recommendations combine questionnaire data and image analysis",
+        "Separate routines provided for morning and night",
+        "Each routine specifies product types and key ingredients",
+        "Application order is clearly indicated"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Display personalized skincare routine recommendations in the frontend with clear sections for morning and night routines, including product types, ingredients, and step-by-step application guidance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "3 yes, show personalized skin care routines"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Recommendations are displayed in an easy-to-read format",
+        "Morning and night routines are clearly separated",
+        "Each step includes product type and key ingredients",
+        "Application order is visually clear"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Design a clean, modern UI using soft medical-tech aesthetics with a cohesive visual theme. Use calming colors, clear typography, and intuitive layouts that convey professionalism and trustworthiness for a skincare analysis prototype.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI uses a consistent color palette appropriate for health/wellness",
+        "Typography is clear and professional",
+        "Layout facilitates easy navigation through questionnaire, analysis, and recommendations",
+        "Overall aesthetic conveys trust and modernity"
+      ]
+    }
+  ],
+  "constraints": [
+    "Image analysis must be prototype-level, not medical-grade diagnosis",
+    "All skincare recommendations are educational and not medical advice",
+    "Authentication must use Internet Identity for user principal management"
+  ],
+  "nonGoals": [
+    "Medical-grade diagnostic capabilities",
+    "Integration with external healthcare APIs",
+    "Real-time dermatologist consultations",
+    "E-commerce or product purchase functionality",
+    "Social sharing or community features"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Clean medical-tech background with subtle gradient for hero section (hero-bg.dim_1920x1080.png)",
+      "Friendly skincare analysis icon showing a stylized face outline (analysis-icon.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

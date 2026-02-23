@@ -1,0 +1,92 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-12-question-skin-assessment-questionnaire-covering-skin-type-concerns-sensitivity-lifestyle-factors-and-current-skincare-routine-display-questions-sequentially-with-clear-ui-controls-for-navigation",
+      "featureTitle": "Create a 12-question skin assessment questionnaire covering skin type, concerns, sensitivity, lifestyle factors, and current skincare routine. Display questions sequentially with clear UI controls for navigation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/QuestionnairePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-image-upload-functionality-allowing-users-to-upload-a-facial-photo-for-skin-analysis-support-common-image-formats-jpeg-png",
+      "featureTitle": "Implement image upload functionality allowing users to upload a facial photo for skin analysis. Support common image formats (JPEG, PNG).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ImageUploadPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-personalized-skincare-routine-recommendations-in-the-frontend-with-clear-sections-for-morning-and-night-routines-including-product-types-ingredients-and-step-by-step-application-guidance",
+      "featureTitle": "Display personalized skincare routine recommendations in the frontend with clear sections for morning and night routines, including product types, ingredients, and step-by-step application guidance.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/RecommendationsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-clean-modern-ui-using-soft-medical-tech-aesthetics-with-a-cohesive-visual-theme-use-calming-colors-clear-typography-and-intuitive-layouts-that-convey-professionalism-and-trustworthiness-for-a-skincare-analysis-prototype",
+      "featureTitle": "Design a clean, modern UI using soft medical-tech aesthetics with a cohesive visual theme. Use calming colors, clear typography, and intuitive layouts that convey professionalism and trustworthiness for a skincare analysis prototype.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/LandingPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
